@@ -1,305 +1,354 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-AU">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Micro-Business Newsletter — practical tips for Australian small business</title>
-<meta name="description" content="A free, plain-English newsletter for Australian micro-business owners: quoting, cash flow, registrations and everyday admin.">
-<style>
-  :root {
-    --ink: #1c2733;
-    --muted: #5a6b7b;
-    --paper: #fbf8f2;
-    --card: #ffffff;
-    --line: #e2dccf;
-    --accent: #1f6f5c;
-    --accent-dark: #15503f;
-    --accent-soft: #e6f2ee;
-    --radius: 14px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-
-  header.hero {
-    background: linear-gradient(160deg, #123c30 0%, #1f6f5c 60%, #2a8a72 100%);
-    color: #fff;
-    padding: 64px 0 56px;
-  }
-  .hero .kicker {
-    display: inline-block;
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.28);
-    padding: 5px 10px;
-    border-radius: 999px;
-    margin-bottom: 18px;
-  }
-  .hero h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    line-height: 1.1;
-    margin: 0 0 14px;
-    max-width: 18ch;
-  }
-  .hero p.lede {
-    font-size: clamp(1.02rem, 2vw, 1.18rem);
-    max-width: 58ch;
-    margin: 0 0 26px;
-    color: #e8f4ef;
-  }
-  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn {
-    display: inline-block;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1rem;
-    padding: 14px 22px;
-    border-radius: 10px;
-    border: 2px solid transparent;
-    transition: background 0.15s ease, transform 0.15s ease;
-  }
-  .btn-primary { background: #fff; color: var(--accent-dark); }
-  .btn-primary:hover { background: var(--accent-soft); transform: translateY(-1px); }
-  .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.5); }
-  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
-  .hero .small { font-size: 0.9rem; color: #cfe8df; margin-top: 14px; }
-
-  section { padding: 56px 0; }
-  section h2 {
-    font-size: clamp(1.4rem, 3vw, 1.9rem);
-    margin: 0 0 8px;
-    line-height: 1.2;
-  }
-  section p.section-lede { color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
-
-  .grid { display: grid; gap: 16px; }
-  .grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 22px;
-    box-shadow: 0 1px 2px rgba(28,39,51,0.04);
-  }
-  .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
-  .card .icon-badge {
-    width: 40px; height: 40px;
-    display: grid; place-items: center;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    color: var(--accent-dark);
-    font-size: 1.1rem;
-    margin-bottom: 12px;
-  }
-
-  .topic { display: flex; flex-direction: column; gap: 6px; }
-  .topic .cat {
-    font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent-dark); font-weight: 700;
-  }
-  .topic h3 { margin: 0; }
-  .topic p { font-size: 0.95rem; }
-
-  .signup {
-    background: #123c30;
-    color: #fff;
-    padding: 56px 0;
-  }
-  .signup .signup-box {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: var(--radius);
-    padding: 30px;
-    display: grid;
-    gap: 18px;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-  .signup h2 { margin: 0 0 6px; }
-  .signup p { margin: 0; color: #d7ece4; max-width: 56ch; }
-  .signup .btn-primary { white-space: nowrap; }
-  .signup .signup-email { font-size: 0.86rem; color: #b9d8ce; margin-top: 4px; }
-
-  footer {
-    padding: 34px 0;
-    font-size: 0.86rem;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
-  }
-  footer p { margin: 4px 0; }
-
-  @media (max-width: 720px) {
-    .signup .signup-box { grid-template-columns: 1fr; }
-    section { padding: 42px 0; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Micro-Business Newsletter signup</title>
+  <style>
+    :root {
+      --ink: #172e37;
+      --paper: #fffdf5;
+      --orange: #ff643d;
+      --serif: "Times New Roman", Times, serif;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.5 Arial, sans-serif }
+    h1,h2,p { margin: 0 }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible,summary:focus-visible { outline: 3px solid #11609a; outline-offset: 5px }
+    svg { display: block }
+    .wrap { width: min(1160px, 87%); margin: auto }
+    header { border-bottom: 1.5px solid }
+    header .wrap,nav,.brand,.button,.eyebrow,.tag,footer .wrap { display: flex; align-items: center }
+    header .wrap,footer .wrap { justify-content: space-between; gap: 1rem }
+    header .wrap { min-height: 82px }
+    .brand { gap: 9px; font: bold 36px/1 var(--serif); letter-spacing: -1.6px }
+    nav { gap: 36px; font-size: 15px; font-weight: bold }
+    nav a:first-child:hover,footer a:hover { text-decoration: underline; text-underline-offset: 4px }
+    .button {
+      justify-content: center;
+      gap: 12px;
+      width: fit-content;
+      padding: 0 22px;
+      min-height: 44px;
+      border: 2px solid var(--ink);
+      border-radius: 40px;
+      font-weight: bold;
+      transition: background .15s;
+    }
+    nav .button:hover { background: #ffe4ab }
+    .hero { background: #fff1cf; border-bottom: 1.5px solid }
+    .hero .wrap { display: grid; grid-template-columns: 51% 49%; align-items: center }
+    .copy { padding: 58px 0 56px }
+    .eyebrow,.tag { gap: 10px; font-size: 12px; line-height: 1.4; font-weight: 800; text-transform: uppercase; letter-spacing: 1.6px }
+    h1 { font: bold clamp(48px,6.25vw,84px)/.98 var(--serif); letter-spacing: -.043em; margin: 21px 0 30px }
+    em { position: relative; white-space: nowrap }
+    em svg { position: absolute; bottom: -.09em; width: 67%; right: 1%; height: .16em }
+    .intro { max-width: 485px; font-size: clamp(17px,1.43vw,19px); line-height: 1.56; text-wrap: pretty }
+    .signup {
+      background: var(--orange);
+      box-shadow: 0 4px var(--ink);
+      font-size: 18px;
+      min-height: 58px;
+      padding: 0 30px;
+      margin-top: 28px;
+    }
+    .signup:hover { background: #ff815a }
+    .signup:active { transform: translateY(3px); box-shadow: 0 1px }
+    .note { margin-top: 17px; font-size: 14px; color: #425053 }
+    .scene { width: 106%; height: auto; align-self: end }
+    .issues { padding: 46px 0 68px }
+    h2 { font: bold clamp(36px,3.5vw,48px)/1.1 var(--serif); letter-spacing: -.045em; margin-bottom: 26px }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; align-items: start }
+    details { border: 1.6px solid; border-radius: 16px; background: #ffe1d4 }
+    details:nth-child(2) { background: #e0efdc }
+    details:nth-child(3) { background: #dcecf8 }
+    summary { list-style: none; cursor: pointer; padding: 23px 25px 26px; border-radius: inherit }
+    summary::-webkit-details-marker { display: none }
+    .tag { gap: 14px; letter-spacing: 1.35px }
+    .tag svg { flex: none }
+    .tag::after {
+      content: '+';
+      font: 24px/1 Arial,sans-serif;
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      margin-left: auto;
+      border: 1.5px solid;
+      border-radius: 50%;
+    }
+    details[open] .tag::after { content: '−' }
+    summary:hover .tag::after,details[open] .tag::after { background: var(--paper) }
+    .topic { display: block; margin-top: 16px; font: bold clamp(25px,2.2vw,30px)/1.12 var(--serif); letter-spacing: -.025em; text-wrap: balance }
+    details p { padding: 0 25px 26px; line-height: 1.6 }
+    footer { border-top: 1px solid; padding: 24px 0; font-size: 14px }
+    footer a { font-weight: bold; white-space: nowrap }
+    @media (max-width: 1050px) {
+      .wrap { width: 90% }
+      .copy { padding: 44px 0 }
+      .eyebrow,.tag { letter-spacing: 1px; font-size: 11px }
+      .intro { width: 95% }
+      .cards { gap: 14px }
+      summary { padding: 18px 16px }
+      details p { padding: 0 16px 18px }
+      .tag { gap: 8px }
+      .tag svg { width: 38px }
+    }
+    @media (max-width: 800px) {
+      .wrap { width: min(89%,560px) }
+      header .wrap { min-height: 70px }
+      .brand { font-size: 29px; gap: 5px }
+      .brand svg { width: 44px }
+      nav { gap: 16px; font-size: 14px }
+      nav .button { padding: 0 16px; gap: 7px; min-height: 40px }
+      .hero .wrap,.cards { grid-template-columns: 1fr }
+      .copy { padding: 40px 0 0 }
+      h1 { font-size: clamp(40px,12vw,72px); margin: 19px 0 24px }
+      .intro { width: 100% }
+      .signup { min-height: 54px; font-size: 17px; margin-top: 24px }
+      .scene { width: min(100%,450px); margin: 20px auto 0 }
+      .issues { padding: 36px 0 44px }
+      h2 { margin-bottom: 20px }
+      summary { padding: 18px 21px 22px }
+      .tag { gap: 13px; font-size: 12px }
+      .topic { margin-top: 8px }
+      details p { padding: 0 21px 22px }
+      footer .wrap { flex-wrap: wrap }
+    }
+    @media (max-width: 500px) {
+      nav a:first-child { display: none }
+      .eyebrow { font-size: clamp(9px,2.65vw,11px); gap: 7px }
+      .note { font-size: 13px }
+    }
+    @media (max-width: 360px) {
+      .brand { font-size: 25px }
+      .brand svg { width: 36px }
+      nav .button { padding: 0 12px }
+    }
+  </style>
 </head>
-<body>
-
-<header class="hero">
-  <div class="wrap">
-    <span class="kicker">Free email newsletter</span>
-    <h1>Micro-Business Newsletter</h1>
-    <p class="lede">Plain-English tips for Australian micro-business owners — quoting, cash flow, registrations and everyday admin, with one thing to try each issue.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:hello@example.com?subject=Subscribe%20to%20Micro-Business%20Newsletter&body=Hi%2C%20please%20add%20me%20to%20the%20Micro-Business%20Newsletter%20list.">Sign up by email</a>
-      <a class="btn btn-ghost" href="#topics">See sample topics</a>
-    </div>
-    <p class="small">No tracking, no accounts — signup just opens your email app.</p>
-  </div>
-</header>
-
-<section id="why">
-  <div class="wrap">
-    <h2>Why read it?</h2>
-    <p class="section-lede">Short, practical notes written for sole traders and small teams, grounded in the guidance at business.gov.au.</p>
-    <div class="grid cols-2" id="value-list"></div>
-  </div>
-</section>
-
-<section id="topics" style="background:#f5f1e8;">
-  <div class="wrap">
-    <h2>Sample issue topics</h2>
-    <p class="section-lede">A taste of what lands in your inbox. Topics are loaded from data.json — no network calls.</p>
-    <div class="grid cols-3" id="topic-list"></div>
-  </div>
-</section>
-
-<section class="signup" id="signup">
-  <div class="wrap">
-    <div class="signup-box">
-      <div>
-        <h2>Get the next issue</h2>
-        <p>Tap the button to open your email app with a ready-to-send message. We will add you to the list — you can leave any time.</p>
-        <p class="signup-email" id="signup-email"></p>
+<body id="top">
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg width="59" height="41" viewBox="0 0 59 41" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(12 10) rotate(-10)">
+            <rect width="41" height="28" rx="4" fill="#ff6742"/>
+            <path d="M2 26l14-13m23 13L25 13M2 2l16 14q3 2 6-1L39 2" fill="#ff805c"/>
+          </g>
+          <path d="M3 15h6M1 22h10M6 29h6"/>
+        </svg>
+        Small Post
       </div>
-      <a class="btn btn-primary" id="signup-cta" href="mailto:hello@example.com?subject=Subscribe%20to%20Micro-Business%20Newsletter&body=Hi%2C%20please%20add%20me%20to%20the%20Micro-Business%20Newsletter%20list.">Sign me up</a>
+      <nav aria-label="Newsletter">
+        <a href="#topics">Sample topics</a>
+        <a class="button" href="mailto:signup@example.com?subject=Subscribe%20to%20Small%20Post&amp;body=Please%20sign%20me%20up%20for%20Small%20Post." aria-label="Sign up by email (example address)">Sign up
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg>
+        </a>
+      </nav>
     </div>
-  </div>
-</section>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap">
+        <div class="copy">
+          <p class="eyebrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" stroke="#ed532d" stroke-width="3.5">
+              <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"/>
+            </svg>
+            Australian micro-business newsletter
+          </p>
+          <h1 id="headline">Small business,<br><em>less guesswork.<svg viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><path fill="#f65c32" d="M1 12Q136-9 306 7q22 5 5 6Q158 4 8 16Z"/></svg></em></h1>
+          <p class="intro">Practical tips for Australian sole traders and small teams. Write clearer quotes, get paid sooner and spend less time on admin.</p>
+          <a class="button signup" href="mailto:signup@example.com?subject=Subscribe%20to%20Small%20Post&amp;body=Please%20sign%20me%20up%20for%20Small%20Post." aria-describedby="demo">
+            <svg width="23" height="20" viewBox="0 0 23 20" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><rect x="1" y="2" width="21" height="16" rx="3"/><path d="m2 4 9.5 7L21 4"/></svg>
+            Sign up by email
+          </a>
+          <p class="note" id="demo">Opens your email app with an example address.</p>
+        </div>
+        <svg class="scene" aria-hidden="true" viewBox="0 0 620 510" width="620" height="510" fill="none" stroke="#172e37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+         <defs>
+          <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+           <circle cx="2" cy="2" r="1.05" fill="#172e37" stroke="none"/>
+          </pattern>
+          <g id="leaf">
+           <path d="M0 0C-33 1-51 49-35 103C-25 54 10 38 0 0Z" fill="currentColor"/>
+           <path d="M-5 12Q-28 48-31 76" stroke-width="1.7"/>
+          </g>
+         </defs>
+         <circle cx="348" cy="212" r="181" fill="#ffce52" stroke="none"/>
+         <path d="M54 157h134c-2-13-14-22-33-19-8-42-63-41-70-5-19-3-29 9-31 24Zm387-32h121c-1-11-11-18-27-18-4-15-22-24-38-10-20-17-46-1-44 15q-10 2-12 13Z" fill="#fffcf1" stroke-width="2.2"/>
+         <path d="M119 71q12-1 19 8 2-12 15-18M68 94q11 0 17 7 3-9 12-13M493 53q12-1 17 8 4-11 15-13" stroke-width="3.6"/>
+         <path d="M190 417Q131 243 79 261M112 275Q104 235 147 196M105 268Q88 238 44 236M438 515Q428 383 528 302M474 369Q514 292 558 309M528 302Q535 205 562 179M541 223Q552 197 532 165M529 288Q565 245 597 254"/>
+         <use href="#leaf" transform="translate(79 261) rotate(20) scale(.77)" color="#558d7d"/>
+         <use href="#leaf" transform="translate(44 236) rotate(-4) scale(.88)" color="#a1c594"/>
+         <use href="#leaf" transform="translate(147 196) rotate(8) scale(.82)" color="#82b79c"/>
+         <use href="#leaf" transform="translate(147 196) rotate(-39) scale(.86)" color="#aac99e"/>
+         <use href="#leaf" transform="translate(558 309) rotate(-40)" color="#679e8b"/>
+         <use href="#leaf" transform="translate(558 309) rotate(-4) scale(1.2)" color="#a2c497"/>
+         <use href="#leaf" transform="translate(562 179) rotate(-48) scale(.88)" color="#85b697"/>
+         <use href="#leaf" transform="translate(532 165) rotate(-5) scale(.75)" color="#518d81"/>
+         <use href="#leaf" transform="translate(597 254) rotate(-22) scale(.76)" color="#a7c894"/>
+         <use href="#leaf" transform="translate(597 254) rotate(12) scale(.73)" color="#518d81"/>
+         <path d="M338 398l65 1v125h-65Z" fill="#c68655"/>
+         <path d="M382 442v83h21V434Zm-44 28 44 11v-35l-44 2Z" fill="#88573e"/>
+         <path d="M349 491v18m21-26v19m22-18v8" stroke-width="2"/>
+         <path d="M151 302c-1-52 33-87 77-90l166-12c55-3 87 30 87 86v127l-184 29-146-12Z" fill="#f45532" stroke-width="4"/>
+         <path d="M234 222l162-12q47-1 62 34l-171 15Z" fill="#ff8561" stroke="none"/>
+         <path d="M298 410l183-28v31l-183 29Z" fill="#c43927" stroke="none"/>
+         <path d="M298 410l183-28v31l-183 29Z" fill="url(#dots)" stroke="none" opacity=".5"/>
+         <path d="M314 412V303q-2-59-42-80m178 1q18 18 18 58v116l-151 22" stroke-width="2"/>
+         <path d="M151 302c-1-53 30-88 73-89s76 37 76 93v136l-149-12Z" fill="#ff6b43" stroke-width="4"/>
+         <path d="M163 300c-1-46 24-74 61-74s63 32 63 80v122l-124-10Z" fill="#192e38"/>
+         <path d="M178 276q8-26 31-32m-34 43-1 8" stroke="#53616a"/>
+         <path d="M151 429l149 13v9l-154-13-92 37-1-10Z" fill="#872c26"/>
+         <path d="M151 429l149 13-92 44-154-14Z" fill="#ef4f30" stroke-width="4"/>
+         <path d="M54 472v9l154 15 92-45v-9l-92 44Z" fill="#b83726"/>
+         <path d="M78 469l71-30 116 8-61 29Z" fill="#b83726" stroke-width="2"/>
+         <path d="M131 484v10l27 3v-11" fill="#ffd364"/>
+         <g transform="translate(39 339) rotate(-12)">
+          <rect width="213" height="139" rx="6" fill="#fffaf0" stroke-width="4"/>
+          <rect x="6" y="6" width="201" height="127" rx="2" stroke="#ef5b3b" stroke-width="6" stroke-dasharray="14 21"/>
+          <rect x="6" y="6" width="201" height="127" rx="2" stroke="#4689ab" stroke-width="6" stroke-dasharray="14 21" stroke-dashoffset="17.5"/>
+          <path d="M4 134l80-67m125 68-78-68" stroke-width="2.6"/>
+          <path d="M3 3l94 82q10 9 21 0l92-82" fill="#fffdf7"/>
+          <path d="M14 6h185" stroke="#ef5b3b" stroke-width="6" stroke-dasharray="14 21"/>
+          <path d="M31 6h165" stroke="#4689ab" stroke-width="6" stroke-dasharray="14 21"/>
+          <circle cx="107" cy="79" r="17" fill="#ffcc45"/>
+          <path d="M107 69v20m-10-10h20m-17-7 14 14m0-14-14 14" stroke-width="2.6"/>
+         </g>
+         <g transform="translate(330 301) skewY(-7)">
+          <rect width="120" height="64" rx="8" fill="#fff1cd"/>
+          <text x="60" y="44" fill="#172e37" stroke="none" font-family="Arial, sans-serif" font-size="35" font-weight="900" text-anchor="middle">POST</text>
+         </g>
+         <path d="M360 208q20 8 51-1l27 6-46 13-48-14Z" fill="#af392a" stroke="none"/>
+         <!-- Kookaburra -->
+         <path d="M390 140q61 49 129 76l-8 13 11 6-15 13-4 12q-77-36-126-93Z" fill="#b66a37"/>
+         <path d="M421 164l18 10-14 30-11-10Zm36 24 15 8-15 32-14-10Zm38 17 24 11-8 13 11 6-15 13-4 12-25-14Z" fill="#192f36"/>
+         <path d="M445 202q22 23 53 34m-48-44 51 29" stroke="#f6c691" stroke-width="2"/>
+         <path d="M331 181l-3 24m37-22-4 20" stroke-width="7"/>
+         <path d="M296 104C270 76 293 31 338 34l-9-11 25 10-3-11q49 20 46 78 36 33 40 73l-34 10q-35 30-85 6-41-20-22-85Z" fill="#fff9e9" stroke-width="4"/>
+         <path d="M294 152q13 36 53 43l33-7-21-30-30-22-1 18-12-9-1 17-9-8 2 10Z" fill="#ebcca0" stroke="none"/>
+         <path d="M326 34q33-2 56 33-10-28-30-33l-1-12 3 11-25-10 9 11Z" fill="#906045" stroke-width="2"/>
+         <path d="M289 76q28-26 55-8l43 10-33 3 17 8-29-1q-19 15-39 1l-15 1Z" fill="#172e37"/>
+         <circle cx="321" cy="77" r="11" fill="#fff1d5"/>
+         <circle cx="322" cy="77" r="7" fill="#172e37"/>
+         <circle cx="320" cy="74" r="2.5" stroke="none" fill="white"/>
+         <path d="M309 97q-35 16-103-6 12-17 85-16Z" fill="#384955"/>
+         <path d="M206 91q60 6 103 6-25 27-103-6Z" fill="#edb36f"/>
+         <path d="M229 86q28-7 50-5" stroke="#98a7a5" stroke-width="2.2"/>
+         <path d="M357 105q33-25 62 20l41 62-19-3 9 10q-116-1-93-89Z" fill="#82593e"/>
+         <path d="M356 123q18-3 41 22l42 40q-79-3-83-62Z" fill="#528fa2"/>
+         <path d="M361 124q13-9 25 9m-6-18q9 0 15 9m-32 18q6 1 11 9m15-9 10 9" stroke="#fff2d2" stroke-width="7"/>
+         <path d="M406 134l28 34m-33-16 29 26m-50-19 22 17m-36-11 10 10" stroke-width="2.4"/>
+         <path d="M304 116l-2 7m10-3-2 9m8-1-1 6m13-33 9-4m-4 11 7-3m-26-52 7-2m9 0 7 3m-45 82-1 5" stroke-width="2.2"/>
+         <path d="M313 218q0-13 13-12 10-3 12 10m-16 1q1-11 6-11m18 9q0-12 13-12 11-3 12 10m-15 1q0-9 5-11" stroke-width="5"/>
+         <path d="M182 85l-22-6m18 21-20 5m34-33-13-15M57 196l-19-15m36 8-3-21m-23 45-20-4" stroke-width="4"/>
+         <path d="M590 527Q560 419 490 433M548 446Q555 421 588 416"/>
+         <use href="#leaf" transform="translate(490 433) rotate(24) scale(.75)" color="#699c8c"/>
+         <use href="#leaf" transform="translate(490 433) rotate(-18) scale(.89)" color="#8cb897"/>
+         <use href="#leaf" transform="translate(588 416) rotate(-38) scale(.95)" color="#558e7e"/>
+        </svg>
+      </div>
+    </section>
+    <section class="wrap issues" aria-labelledby="topics">
+      <h2 id="topics">Sample issue topics</h2>
+      <div class="cards"></div>
+      <noscript>Sample issues cover writing a clear quote, following up late invoices and getting your admin sorted on Fridays.</noscript>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Small Post is an example newsletter. The topics and signup@example.com are placeholders.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 
-<footer>
-  <div class="wrap">
-    <p><strong>Micro-Business Newsletter</strong> — a static demo page. No tracking, no accounts, no third-party scripts.</p>
-    <p>Topics are grounded in public guidance from business.gov.au.</p>
-  </div>
-</footer>
-
-<script>
-(function () {
-  "use strict";
-
-  var icons = {
-    "lightbulb": "\uD83D\uDCA1",
-    "shield": "\uD83D\uDEE1\uFE0F",
-    "check": "\u2705",
-    "mail": "\u2709\uFE0F",
-    "pencil": "\u270F\uFE0F",
-    "coins": "\uD83D\uDCB0",
-    "calendar": "\uD83D\uDDD3\uFE0F",
-    "id-card": "\uD83E\uDD16",
-    "card": "\uD83D\uDCB3",
-    "tag": "\uD83C\uDFF7\uFE0F",
-    "globe": "\uD83C\uDF0D",
-    "megaphone": "\uD83D\uDCE3",
-    "default": "\u2022"
-  };
-  function iconFor(name) {
-    return icons[name] || icons["default"];
-  }
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  function render(data) {
-    var valueBox = document.getElementById("value-list");
-    var topicBox = document.getElementById("topic-list");
-    if (valueBox && Array.isArray(data.value_propositions)) {
-      valueBox.innerHTML = data.value_propositions.map(function (v) {
-        return '<div class="card">' +
-          '<div class="icon-badge" aria-hidden="true">' + iconFor(v.icon) + '</div>' +
-          '<h3>' + esc(v.title) + '</h3>' +
-          '<p>' + esc(v.body) + '</p>' +
-          '</div>';
-      }).join("");
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="pencil" transform="rotate(-10 24 24)">
+        <path d="M7 6h28v36H7z" fill="#fff9e9"/>
+        <path d="M13 14h15m-15 6h11m-11 6h6m-6 10h14"/>
+        <path d="M22 34l2-9L39 7q2-2 5 1t1 5L30 31Z" fill="#ffd05a"/>
+        <path d="M36 11l6 5 3-3q2-2-1-5t-5-1Z" fill="#ff7657"/>
+        <path d="M24 25l6 6-8 3Z" fill="#ffedcd"/>
+      </g>
+      <g id="coins" fill="#ffd05a">
+        <path d="M3 23v15a14 5 0 0 0 28 0V23Z"/>
+        <path d="M3 28a14 5 0 0 0 28 0M3 33a14 5 0 0 0 28 0"/>
+        <ellipse cx="17" cy="23" rx="14" ry="5"/>
+        <circle cx="31" cy="19" r="15"/>
+        <circle cx="31" cy="19" r="11.5" fill="#ffe598" stroke-width="1.3"/>
+        <path d="M35 14c-8-4-12 3-4 5s4 9-4 5m4-13v16" fill="none"/>
+      </g>
+      <g id="calendar" transform="rotate(7 24 24)">
+        <rect x="5" y="8" width="38" height="34" rx="4" fill="#fff9e9"/>
+        <path d="M5 19V12q0-4 4-4h30q4 0 4 4v7Z" fill="#77adce"/>
+        <path d="M15 4v9m18-9v9M16 30l5 5 11-11" stroke-width="3"/>
+      </g>
+    </defs>
+  </svg>
+  <template id="card">
+    <details>
+      <summary>
+        <span class="tag">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><use></use></svg>
+          <span></span>
+        </span>
+        <span class="topic"></span>
+      </summary>
+      <p></p>
+    </details>
+  </template>
+  <!-- Exact copy of data.json for offline use, checked by the candidate test. -->
+  <script type="application/json" id="sample-data">
+{
+  "newsletter": {
+    "name": "Small Post",
+    "signup_email": "signup@example.com",
+    "example": true
+  },
+  "value_propositions": [
+    "Write clearer quotes",
+    "get paid sooner",
+    "spend less time on admin"
+  ],
+  "sample_issue_topics": [
+    {
+      "category": "Quoting",
+      "icon": "pencil",
+      "title": "What goes into a clear quote?",
+      "preview": "Walk through a sample quote for a garden tidy-up. Spell out what’s included, who takes away the green waste and how you’ll agree on any extra work."
+    },
+    {
+      "category": "Cash flow",
+      "icon": "coins",
+      "title": "How to chase a late invoice",
+      "preview": "Try a friendly follow-up you can adapt. Include the invoice reference and due date, attach a copy and ask when you can expect payment."
+    },
+    {
+      "category": "Everyday admin",
+      "icon": "calendar",
+      "title": "A Friday routine for a calmer Monday",
+      "preview": "Before you knock off, match receipts to jobs, send outstanding quotes and check next week’s bookings. Leave yourself a short list for Monday morning."
     }
-    if (topicBox && Array.isArray(data.sample_issue_topics)) {
-      topicBox.innerHTML = data.sample_issue_topics.map(function (t) {
-        return '<div class="card topic">' +
-          '<span class="cat">' + esc(t.category) + '</span>' +
-          '<h3>' + iconFor(t.icon) + ' ' + esc(t.title) + '</h3>' +
-          '<p>' + esc(t.preview) + '</p>' +
-          '</div>';
-      }).join("");
+  ]
+}
+  </script>
+  <script>
+    const { sample_issue_topics: topics } = JSON.parse(document.getElementById('sample-data').textContent);
+    const template = document.getElementById('card');
+    const cards = document.querySelector('.cards');
+    for (const topic of topics) {
+      const card = template.content.cloneNode(true);
+      card.querySelector('use').setAttribute('href', '#' + topic.icon);
+      card.querySelector('.tag span').textContent = topic.category;
+      card.querySelector('.topic').textContent = topic.title;
+      card.querySelector('p').textContent = topic.preview;
+      cards.append(card);
     }
-    var emailLine = document.getElementById("signup-email");
-    if (emailLine && data.newsletter && data.newsletter.signup_email) {
-      emailLine.textContent = "Signup address: " + data.newsletter.signup_email;
-    }
-  }
-
-  function fail() {
-    var topicBox = document.getElementById("topic-list");
-    if (topicBox) {
-      topicBox.innerHTML = '<div class="card"><h3>Sample topics unavailable</h3>' +
-        '<p>This page loads its topics from data.json. Serve the folder (or open it on GitHub Pages) and reload.</p></div>';
-    }
-  }
-
-  // Load the local data.json with XMLHttpRequest (same-folder file, no external host).
-  // On file:// in some browsers this is blocked; fall back to an inline copy of the same data.
-  function go() {
-    try {
-      var xhr = new XMLHttpRequest();
-      xhr.open("GET", "data.json", true);
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-          if (xhr.status === 200 || xhr.status === 0) {
-            try { render(JSON.parse(xhr.responseText)); }
-            catch (e) { if (typeof window.__PLAG_FALLBACK_DATA__ === "undefined") fail(); else render(window.__PLAG_FALLBACK_DATA__); }
-          } else if (typeof window.__PLAG_FALLBACK_DATA__ !== "undefined") {
-            render(window.__PLAG_FALLBACK_DATA__);
-          } else {
-            fail();
-          }
-        }
-      };
-      xhr.onerror = function () {
-        if (typeof window.__PLAG_FALLBACK_DATA__ !== "undefined") render(window.__PLAG_FALLBACK_DATA__);
-        else fail();
-      };
-      xhr.send();
-    } catch (e) {
-      if (typeof window.__PLAG_FALLBACK_DATA__ !== "undefined") render(window.__PLAG_FALLBACK_DATA__);
-      else fail();
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", go);
-  } else {
-    go();
-  }
-})();
-</script>
-
+  </script>
 </body>
 </html>

@@ -1,37 +1,20 @@
 {
   "newsletter": {
-    "name": "Micro-Business Newsletter",
-    "tagline": "Practical, plain-English tips for Australian micro-business owners — delivered by email, no fluff.",
-    "signup_email": "hello@example.com"
+    "name": "Small Post",
+    "signup_email": "signup@example.com",
+    "example": true
   },
   "value_propositions": [
-    {
-      "title": "Plain-English, no jargon",
-      "body": "Short, practical tips written for sole traders and small teams — not accountants. Each issue takes about three minutes to read.",
-      "icon": "lightbulb"
-    },
-    {
-      "title": "Grounded in official guidance",
-      "body": "Topics follow the everyday things business.gov.au covers — registration, tax, quoting and getting paid — so you can check the detail at the source.",
-      "icon": "shield"
-    },
-    {
-      "title": "Topics you can use this week",
-      "body": "Every issue has one thing to try, one thing to check and one thing to put aside for later. Small steps, no overwhelm.",
-      "icon": "check"
-    },
-    {
-      "title": "Free, and only by email",
-      "body": "No tracking, no cookies, no accounts. Signup opens your own email app to send us a message — you stay in control.",
-      "icon": "mail"
-    }
+    "Write clearer quotes",
+    "get paid sooner",
+    "spend less time on admin"
   ],
   "sample_issue_topics": [
     {
       "category": "Quoting",
       "icon": "pencil",
       "title": "What goes into a clear quote?",
-      "preview": "Walk through a sample quote for a garden tidy-up. Spell out what is included, who takes away the green waste and how you will agree on any extra work."
+      "preview": "Walk through a sample quote for a garden tidy-up. Spell out what’s included, who takes away the green waste and how you’ll agree on any extra work."
     },
     {
       "category": "Cash flow",
@@ -43,37 +26,7 @@
       "category": "Everyday admin",
       "icon": "calendar",
       "title": "A Friday routine for a calmer Monday",
-      "preview": "Before you knock off, match receipts to jobs, send outstanding quotes and check next week's bookings. Leave yourself a short list for Monday morning."
-    },
-    {
-      "category": "Registration",
-      "icon": "id-card",
-      "title": "Registrations before your first job",
-      "preview": "ABN, business name, licences and permits, tax registrations — an at-a-glance checklist of what to look at before you start trading."
-    },
-    {
-      "category": "Getting paid",
-      "icon": "card",
-      "title": "Ways to let customers pay you",
-      "preview": "Bank transfer, card, payment link — compare the simple options and write down the right details so a job turns into money in the bank."
-    },
-    {
-      "category": "Pricing",
-      "icon": "tag",
-      "title": "Working out a fair price",
-      "preview": "Cover your time, materials and overheads, then check the local market. A simple three-step method you can revisit every quarter."
-    },
-    {
-      "category": "Online",
-      "icon": "globe",
-      "title": "A simple website for a one-person business",
-      "preview": "What a first-page website needs: who you help, what you do, a way to get in touch and one clear next step."
-    },
-    {
-      "category": "Marketing",
-      "icon": "megaphone",
-      "title": "Promoting by email without becoming spam",
-      "preview": "Permission, a useful subject line and one clear ask. How to keep a small list warm with a monthly note."
+      "preview": "Before you knock off, match receipts to jobs, send outstanding quotes and check next week’s bookings. Leave yourself a short list for Monday morning."
     }
   ]
 }
