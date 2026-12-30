@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro-Business Newsletter — practical tips for Australian small business</title>
+<meta name="description" content="A free, plain-English newsletter for Australian micro-business owners: quoting, cash flow, registrations and everyday admin.">
+<style>
+  :root {
+    --ink: #1c2733;
+    --muted: #5a6b7b;
+    --paper: #fbf8f2;
+    --card: #ffffff;
+    --line: #e2dccf;
+    --accent: #1f6f5c;
+    --accent-dark: #15503f;
+    --accent-soft: #e6f2ee;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero {
+    background: linear-gradient(160deg, #123c30 0%, #1f6f5c 60%, #2a8a72 100%);
+    color: #fff;
+    padding: 64px 0 56px;
+  }
+  .hero .kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+    margin: 0 0 14px;
+    max-width: 18ch;
+  }
+  .hero p.lede {
+    font-size: clamp(1.02rem, 2vw, 1.18rem);
+    max-width: 58ch;
+    margin: 0 0 26px;
+    color: #e8f4ef;
+  }
+  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 14px 22px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-primary { background: #fff; color: var(--accent-dark); }
+  .btn-primary:hover { background: var(--accent-soft); transform: translateY(-1px); }
+  .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.5); }
+  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+  .hero .small { font-size: 0.9rem; color: #cfe8df; margin-top: 14px; }
+
+  section { padding: 56px 0; }
+  section h2 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+  section p.section-lede { color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
+
+  .grid { display: grid; gap: 16px; }
+  .grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: 0 1px 2px rgba(28,39,51,0.04);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  .card .icon-badge {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .topic { display: flex; flex-direction: column; gap: 6px; }
+  .topic .cat {
+    font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-dark); font-weight: 700;
+  }
+  .topic h3 { margin: 0; }
+  .topic p { font-size: 0.95rem; }
+
+  .signup {
+    background: #123c30;
+    color: #fff;
+    padding: 56px 0;
+  }
+  .signup .signup-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: var(--radius);
+    padding: 30px;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .signup h2 { margin: 0 0 6px; }
+  .signup p { margin: 0; color: #d7ece4; max-width: 56ch; }
+  .signup .btn-primary { white-space: nowrap; }
+  .signup .signup-email { font-size: 0.86rem; color: #b9d8ce; margin-top: 4px; }
+
+  footer {
+    padding: 34px 0;
+    font-size: 0.86rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 720px) {
+    .signup .signup-box { grid-template-columns: 1fr; }
+    section { padding: 42px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Free email newsletter</span>
+    <h1>Micro-Business Newsletter</h1>
+    <p class="lede">Plain-English tips for Australian micro-business owners — quoting, cash flow, registrations and everyday admin, with one thing to try each issue.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:hello@example.com?subject=Subscribe%20to%20Micro-Business%20Newsletter&body=Hi%2C%20please%20add%20me%20to%20the%20Micro-Business%20Newsletter%20list.">Sign up by email</a>
+      <a class="btn btn-ghost" href="#topics">See sample topics</a>
+    </div>
+    <p class="small">No tracking, no accounts — signup just opens your email app.</p>
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Why read it?</h2>
+    <p class="section-lede">Short, practical notes written for sole traders and small teams, grounded in the guidance at business.gov.au.</p>
+    <div class="grid cols-2" id="value-list"></div>
+  </div>
+</section>
+
+<section id="topics" style="background:#f5f1e8;">
+  <div class="wrap">
+    <h2>Sample issue topics</h2>
+    <p class="section-lede">A taste of what lands in your inbox. Topics are loaded from data.json — no network calls.</p>
+    <div class="grid cols-3" id="topic-list"></div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap">
+    <div class="signup-box">
+      <div>
+        <h2>Get the next issue</h2>
+        <p>Tap the button to open your email app with a ready-to-send message. We will add you to the list — you can leave any time.</p>
+        <p class="signup-email" id="signup-email"></p>
+      </div>
+      <a class="btn btn-primary" id="signup-cta" href="mailto:hello@example.com?subject=Subscribe%20to%20Micro-Business%20Newsletter&body=Hi%2C%20please%20add%20me%20to%20the%20Micro-Business%20Newsletter%20list.">Sign me up</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Micro-Business Newsletter</strong> — a static demo page. No tracking, no accounts, no third-party scripts.</p>
+    <p>Topics are grounded in public guidance from business.gov.au.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var icons = {
+    "lightbulb": "\uD83D\uDCA1",
+    "shield": "\uD83D\uDEE1\uFE0F",
+    "check": "\u2705",
+    "mail": "\u2709\uFE0F",
+    "pencil": "\u270F\uFE0F",
+    "coins": "\uD83D\uDCB0",
+    "calendar": "\uD83D\uDDD3\uFE0F",
+    "id-card": "\uD83E\uDD16",
+    "card": "\uD83D\uDCB3",
+    "tag": "\uD83C\uDFF7\uFE0F",
+    "globe": "\uD83C\uDF0D",
+    "megaphone": "\uD83D\uDCE3",
+    "default": "\u2022"
+  };
+  function iconFor(name) {
+    return icons[name] || icons["default"];
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function render(data) {
+    var valueBox = document.getElementById("value-list");
+    var topicBox = document.getElementById("topic-list");
+    if (valueBox && Array.isArray(data.value_propositions)) {
+      valueBox.innerHTML = data.value_propositions.map(function (v) {
+        return '<div class="card">' +
+          '<div class="icon-badge" aria-hidden="true">' + iconFor(v.icon) + '</div>' +
+          '<h3>' + esc(v.title) + '</h3>' +
+          '<p>' + esc(v.body) + '</p>' +
+          '</div>';
+      }).join("");
+    }
+    if (topicBox && Array.isArray(data.sample_issue_topics)) {
+      topicBox.innerHTML = data.sample_issue_topics.map(function (t) {
+        return '<div class="card topic">' +
+          '<span class="cat">' + esc(t.category) + '</span>' +
+          '<h3>' + iconFor(t.icon) + ' ' + esc(t.title) + '</h3>' +
+          '<p>' + esc(t.preview) + '</p>' +
+          '</div>';
+      }).join("");
+    }
+    var emailLine = document.getElementById("signup-email");
+    if (emailLine && data.newsletter && data.newsletter.signup_email) {
+      emailLine.textContent = "Signup address: " + data.newsletter.signup_email;
+    }
+  }
+
+  function fail() {
+    var topicBox = document.getElementById("topic-list");
+    if (topicBox) {
+      topicBox.innerHTML = '<div class="card"><h3>Sample topics unavailable</h3>' +
+        '<p>This page loads its topics from data.json. Serve the folder (or open it on GitHub Pages) and reload.</p></div>';
+    }
+  }
+
+  // Load the local data.json with XMLHttpRequest (same-folder file, no external host).
+  // On file:// in some browsers this is blocked; fall back to an inline copy of the same data.
+  function go() {
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", "data.json", true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200 || xhr.status === 0) {
+            try { render(JSON.parse(xhr.responseText)); }
+            catch (e) { if (typeof window.__PLAG_FALLBACK_DATA__ === "undefined") fail(); else render(window.__PLAG_FALLBACK_DATA__); }
+          } else if (typeof window.__PLAG_FALLBACK_DATA__ !== "undefined") {
+            render(window.__PLAG_FALLBACK_DATA__);
+          } else {
+            fail();
+          }
+        }
+      };
+      xhr.onerror = function () {
+        if (typeof window.__PLAG_FALLBACK_DATA__ !== "undefined") render(window.__PLAG_FALLBACK_DATA__);
+        else fail();
+      };
+      xhr.send();
+    } catch (e) {
+      if (typeof window.__PLAG_FALLBACK_DATA__ !== "undefined") render(window.__PLAG_FALLBACK_DATA__);
+      else fail();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", go);
+  } else {
+    go();
+  }
+})();
+</script>
+
+</body>
+</html>

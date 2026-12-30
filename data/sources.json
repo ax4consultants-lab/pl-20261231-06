@@ -1,0 +1,16 @@
+{
+  "proposal": "PL-20261231-06",
+  "fetched_at": "2026-12-31T06:02:20+10:30",
+  "fetched_by": "Echo main (network:on) on the-war-machine",
+  "note": "Proposal is self-contained static content; host-fetch provides ONE public topical reference to ground the newsletter sample issue topics. No external dataset required at build time.",
+  "sources": [
+    {
+      "url": "https://business.gov.au/",
+      "file": "business-gov-au.html",
+      "sha256": "3e973a2786b4205995b54b6d787ce601474a0fce96437fae2b8d37af820ddc51",
+      "bytes": 350080,
+      "purpose": "Topical grounding for Australian micro-business newsletter sample topics (public government page, no client data)."
+    }
+  ],
+  "builder_instruction": "Anvil: build OFFLINE. Do NOT fetch. Use only these local files. If you need topical grounding, read business-gov-au.html locally."
+}

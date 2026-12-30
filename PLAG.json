@@ -1,0 +1,27 @@
+{
+  "task": "Build the Micro-Business Newsletter signup landing page (index.html + data.json) OFFLINE in /home/dane/ax4-loop-builds/PL-20261231-06/ from HOST-FETCHED public reference, ready for GitHub Pages.",
+  "seat": "anvil (codex host worker; sandbox network:none)",
+  "action": "WRITE a single self-contained index.html (value propositions section, sample issue-topics list rendered from data.json via client-side JS, and a mailto: signup call-to-action; inline CSS; NO external calls, NO tracking/cookies/analytics) + data.json (value propositions array + sample issue-topics array). Build offline only. Use data/business-gov-au.html locally for topical grounding if needed. Run the self-tests below and report evidence.",
+  "deliverable": "One self-contained index.html + one data.json.",
+  "deliverable_path": "/home/dane/ax4-loop-builds/PL-20261231-06/",
+  "deliverable_host": "the-war-machine",
+  "host_fetch_step": {
+    "required": true,
+    "done": true,
+    "fetcher": "Echo main (network:on) on the-war-machine",
+    "path": "/home/dane/ax4-loop-builds/PL-20261231-06/data/",
+    "manifest": "/home/dane/ax4-loop-builds/PL-20261231-06/data/sources.json",
+    "instruction": "DO NOT fetch anything. Build offline from these local files. If data/sources.json or data/business-gov-au.html is missing, STOP and report — do not substitute a network fetch."
+  },
+  "test": [
+    "jq . data.json exits 0",
+    "grep for fetch(/XMLHttpRequest/https?:// in index.html JS returns NO runtime external calls (mailto: and anchor hrefs allowed)",
+    "signup CTA is a mailto: link present in index.html",
+    "sample issue-topics list (>=3) is driven from data.json and rendered in the page",
+    "no analytics/tracking/cookie code present (grep for gtag|analytics|_ga|cookie returns none)",
+    "index.html renders from file:// with no console errors",
+    "post-deploy GitHub Pages URL returns HTTP 200"
+  ],
+  "deadline": "2027-01-14T23:59:59+10:30",
+  "report_back": "Reply with: files written (paths), sha256 of index.html & data.json, self-test output, and any blocker."
+}

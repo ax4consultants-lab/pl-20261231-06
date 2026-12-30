@@ -1,0 +1,36 @@
+{
+  "proposal": "PL-20261231-06",
+  "title": "Micro-Business Newsletter signup",
+  "date": "2026-12-31",
+  "objective": "Ship a zero-cost, backend-free one-page newsletter signup landing page as a single self-contained index.html plus data.json: value propositions, sample issue topics, and a mailto: signup call to action. Static only, no tracking, hosted free on GitHub Pages, returning HTTP 200.",
+  "scope": [
+    "One static index.html with inline CSS, no framework build step and no external runtime calls.",
+    "One data.json holding the sample issue-topic list and newsletter value propositions.",
+    "Built OFFLINE by the host codex worker (Anvil) from HOST-FETCHED public reference already placed in the build path (data/sources.json + data/business-gov-au.html).",
+    "Deploy target: GitHub Pages (free). Public data only."
+  ],
+  "exclusions": [
+    "No backend, server, database, accounts, forms-to-server or external runtime API calls.",
+    "No tracking, analytics SDKs, cookies or pixels.",
+    "No AX4 client data or any private/personal data — public reference topics only.",
+    "No paid hosting or paid API (cost must remain AUD 0).",
+    "Builder sandbox keeps network:none — the builder does NOT fetch; a network:on seat (Echo) fetched first."
+  ],
+  "acceptance": [
+    "deliverable_path /home/dane/ax4-loop-builds/PL-20261231-06/ contains index.html and data.json.",
+    "index.html renders offline from local file:// with no external network requests (grep proves no http(s) fetch/XHR in JS).",
+    "Signup CTA is a mailto: link (no server-side form) and is present and clickable.",
+    "data.json is valid JSON (jq . data.json exits 0) and drives the sample-topic list rendered in the page.",
+    "Value propositions and >=3 sample issue topics render in the page.",
+    "Deployed site returns HTTP 200 on GitHub Pages (verified post-deploy).",
+    "No tracking/analytics/cookie code present (grep proves absence)."
+  ],
+  "rollback": [
+    "Static-only, no state: delete/disable the GitHub Pages site (repo Pages off) to fully revert.",
+    "Local build path is disposable: rm -rf /home/dane/ax4-loop-builds/PL-20261231-06/.",
+    "No DB, no migration, no irreversible action — rollback is deletion."
+  ],
+  "owner": "MorningStar (proposal owner); build seat = Anvil (codex host worker, network:none); fetch seat = Echo main (network:on)",
+  "kpi": "Live on GitHub Pages HTTP 200 and >=50 unique visitors within 14 days (by 2027-01-14)",
+  "kill_if": "<50 unique visitors in the 14 days after launch"
+}
